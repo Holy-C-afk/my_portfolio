@@ -8,7 +8,6 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [currentTheme, setCurrentTheme] = useState(0);
-  const [showAllProjects, setShowAllProjects] = useState(false);
 
   // Définition des thèmes
   const themes = [
@@ -393,14 +392,14 @@ export default function Home() {
 
             {/* Scroll indicator */}
             <motion.div
-              className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-              animate={{ y: [0, 10, 0] }}
+              className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+              animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="w-6 h-10 border border-white/20 rounded-full flex justify-center">
+              <div className="w-6 h-10 border border-white/30 rounded-full flex justify-center backdrop-blur-sm">
                 <motion.div
-                  className="w-1 h-3 bg-white/50 rounded-full mt-2"
-                  animate={{ y: [0, 12, 0] }}
+                  className="w-1 h-3 bg-white/70 rounded-full mt-2"
+                  animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 />
               </div>
@@ -531,33 +530,39 @@ export default function Home() {
                   {[
                     {
                       title: "Développement Web",
-                      skills: "React, Next.js, Node.js, Express",
+                      skills: "React, Next.js, Node.js, Express, HTML, CSS, JavaScript",
                       icon: "🌐",
                       color: "from-blue-500 to-blue-700"
                     },
                     {
                       title: "Mobile",
-                      skills: "Flutter, Dart, Android",
+                      skills: "Flutter, Dart, Android, Java",
                       icon: "📱",
                       color: "from-green-500 to-green-700"
                     },
                     {
                       title: "Backend",
-                      skills: "Python, Java, SQL, MongoDB",
+                      skills: "Python, Java, SQL, MongoDB, PHP, Django",
                       icon: "⚙️",
                       color: "from-purple-500 to-purple-700"
                     },
                     {
                       title: "Data Science",
-                      skills: "Machine Learning, Jupyter, Pandas",
+                      skills: "Machine Learning, Jupyter, Pandas, Python",
                       icon: "📊",
                       color: "from-pink-500 to-pink-700"
                     },
                     {
-                      title: "Cloud",
-                      skills: "AWS, Azure, Cloud Computing",
+                      title: "Cloud & DevOps",
+                      skills: "AWS, Azure, Docker, Kubernetes, Cloud Computing",
                       icon: "☁️",
                       color: "from-yellow-500 to-yellow-700"
+                    },
+                    {
+                      title: "Administration Système",
+                      skills: "Linux, Windows Server, Virtualisation, Réseaux, Sécurité",
+                      icon: "🖥️",
+                      color: "from-red-500 to-red-700"
                     }
                   ].map((skill, index) => (
                     <motion.div 
@@ -668,6 +673,72 @@ export default function Home() {
           </motion.div>
         </section>
 
+        {/* Internships Section */}
+        <section id="stages" className="py-20 px-4 md:px-8 relative bg-transparent">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-4xl mx-auto relative z-10"
+          >
+            <h2 className="text-4xl font-bold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+              Stages & Expériences
+            </h2>
+            <div className="space-y-8">
+              <motion.div
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 0 20px rgba(59, 130, 246, 0.3)"
+                }}
+                className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-gray-700/50"
+              >
+                <h3 className="text-xl font-semibold mb-2 text-blue-400">MARJANE MALL - CASABLANCA</h3>
+                <p className="text-gray-300 mb-2">Développeur Backend</p>
+                <p className="text-gray-400 mb-4">Juillet 2024 - Septembre 2024</p>
+                <ul className="mt-4 text-gray-300 list-disc list-inside space-y-2">
+                  <li>Conception des services web et d'architectures backend évolutives</li>
+                  <li>Développement de deux jobs backend qui permettent la synchronisation entre l'ERP Odoo et les systèmes internes</li>
+                  <li>Mise en place d'un système de journalisation et de suivi des erreurs pour fiabiliser les échanges de données entre l'ERP Odoo et les systèmes internes</li>
+                </ul>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 0 20px rgba(59, 130, 246, 0.3)"
+                }}
+                className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-gray-700/50"
+              >
+                <h3 className="text-xl font-semibold mb-2 text-blue-400">NTLOGISTIQUE, CASABLANCA</h3>
+                <p className="text-gray-300 mb-2">Stage en Logistique</p>
+                <p className="text-gray-400 mb-4">Juillet 2024 - Août 2024</p>
+                <ul className="mt-4 text-gray-300 list-disc list-inside space-y-2">
+                  <li>Développement de compétences pratiques dans le domaine de la logistique</li>
+                  <li>Participation active aux réunions d'équipe, permettant une meilleure compréhension des processus internes de l'entreprise</li>
+                  <li>Approfondissement de ma vision du fonctionnement logistique à travers l'observation et l'implication directe dans les opérations quotidiennes</li>
+                </ul>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 0 20px rgba(59, 130, 246, 0.3)"
+                }}
+                className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-gray-700/50"
+              >
+                <h3 className="text-xl font-semibold mb-2 text-blue-400">PRÉFECTURE BERNOUSSI, CASABLANCA</h3>
+                <p className="text-gray-300 mb-2">Développeur Web</p>
+                <p className="text-gray-400 mb-4">Juillet 2023 - Septembre 2023</p>
+                <ul className="mt-4 text-gray-300 list-disc list-inside space-y-2">
+                  <li>Conception et développement d'une application web en PHP et MySQL dédiée à la gestion efficace des requêtes</li>
+                  <li>Acquisition d'une expertise pratique en développement web et en gestion de bases de données</li>
+                  <li>Contribution à la maintenance des appareils informatiques, permettant l'optimisation de leur performance et de leur disponibilité opérationnelle</li>
+                </ul>
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
+
         {/* Certifications Section */}
         <section className="relative py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
@@ -759,6 +830,27 @@ export default function Home() {
                   category: "Project Management",
                   url: "https://www.coursera.org/account/accomplishments/verify/6DDQZG8N5BJK",
                   school: "IBM"
+                },
+                {
+                  title: "Linux System Administration",
+                  platform: "Coursera",
+                  category: "System Administration",
+                  url: "#",
+                  school: "Linux Foundation"
+                },
+                {
+                  title: "Windows Server Administration",
+                  platform: "Microsoft Learn",
+                  category: "System Administration",
+                  url: "#",
+                  school: "Microsoft"
+                },
+                {
+                  title: "Network Security Fundamentals",
+                  platform: "Coursera",
+                  category: "Cybersecurity",
+                  url: "#",
+                  school: "Cisco"
                 }
               ].map((cert, index) => (
                 <motion.div
@@ -828,6 +920,36 @@ export default function Home() {
                   description: "Application mobile pour le suivi et la gestion du diabète, avec fonctionnalités de monitoring et conseils personnalisés.",
                   tags: ["Java", "Android Studio", "XML", "SQLite"],
                   github: "https://github.com/Holy-C-afk/DiabeteBR"
+                },
+                {
+                  title: "OrganisationCharite",
+                  description: "Plateforme web pour la gestion des organisations caritatives, facilitant la coordination des actions et le suivi des dons.",
+                  tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+                  github: "https://github.com/Holy-C-afk/OrganisationCharite"
+                },
+                {
+                  title: "CarRentalSystem",
+                  description: "Système de gestion de location de voitures avec réservation en ligne et suivi des véhicules.",
+                  tags: ["Java", "Swing", "MySQL", "JDBC"],
+                  github: "https://github.com/Holy-C-afk/CarRentalSystem"
+                },
+                {
+                  title: "ReservationHotel",
+                  description: "Application de réservation d'hôtels avec gestion des chambres, des clients et des paiements.",
+                  tags: ["Python", "Tkinter", "SQLite", "OOP"],
+                  github: "https://github.com/Holy-C-afk/ReservationHotel"
+                },
+                {
+                  title: "QR-CodeGen",
+                  description: "Générateur de codes QR moderne avec personnalisation avancée, génération par lot, et fonctionnalités de scan.",
+                  tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "QR Code Library"],
+                  github: "https://github.com/Holy-C-afk/QR-CodeGen"
+                },
+                {
+                  title: "E-Commerce-Web",
+                  description: "Site e-commerce moderne développé avec Django, incluant authentification, panier d'achat, et thème sombre/clair.",
+                  tags: ["Django", "Python", "Bootstrap", "SQLite", "Stripe"],
+                  github: "https://github.com/Holy-C-afk/E-Commerce-Web"
                 }
               ].map((project, index) => (
                 <motion.div
@@ -880,108 +1002,7 @@ export default function Home() {
                 </motion.div>
               ))}
 
-              {/* Projets supplémentaires */}
-              {showAllProjects && [
-                {
-                  title: "OrganisationCharite",
-                  description: "Plateforme web pour la gestion des organisations caritatives, facilitant la coordination des actions et le suivi des dons.",
-                  tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-                  github: "https://github.com/Holy-C-afk/OrganisationCharite"
-                },
-                {
-                  title: "CarRentalSystem",
-                  description: "Système de gestion de location de voitures avec réservation en ligne et suivi des véhicules.",
-                  tags: ["Java", "Swing", "MySQL", "JDBC"],
-                  github: "https://github.com/Holy-C-afk/CarRentalSystem"
-                },
-                {
-                  title: "ReservationHotel",
-                  description: "Application de réservation d'hôtels avec gestion des chambres, des clients et des paiements.",
-                  tags: ["Python", "Tkinter", "SQLite", "OOP"],
-                  github: "https://github.com/Holy-C-afk/ReservationHotel"
-                }
-              ].map((project, index) => (
-                <motion.div
-                  key={index + 3}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ 
-                    y: -10,
-                    transition: { type: "spring", stiffness: 300 }
-                  }}
-                  className="group bg-gray-800/50 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-700 p-6"
-                >
-                  <h3 className="text-xl font-semibold mb-3 text-blue-400 group-hover:text-blue-300 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-300 mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag, tagIndex) => (
-                      <span key={tagIndex} className="px-3 py-1 bg-blue-900/50 text-blue-300 rounded-full text-sm border border-blue-700">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <motion.a
-                      whileHover={{ x: 5 }}
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-2"
-                    >
-                      Voir le projet 
-                      <motion.span
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                      >
-                        →
-                      </motion.span>
-                    </motion.a>
-                    <motion.a
-                      whileHover={{ scale: 1.2, rotate: 5 }}
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-400 hover:text-gray-300 transition-colors"
-                    >
-                      <FaGithub className="text-xl" />
-                    </motion.a>
-                  </div>
-                </motion.div>
-              ))}
             </div>
-
-            {/* Bouton Voir plus */}
-            <motion.div 
-              className="flex justify-center mt-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.button
-                whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 0 30px rgba(59, 130, 246, 0.3)"
-                }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setShowAllProjects(!showAllProjects)}
-                className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 relative overflow-hidden group"
-              >
-                <span className="relative z-10">
-                  {showAllProjects ? "Voir moins" : "Voir plus"}
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "100%" }}
-                  transition={{ duration: 0.5 }}
-                />
-              </motion.button>
-            </motion.div>
           </motion.div>
         </section>
 
