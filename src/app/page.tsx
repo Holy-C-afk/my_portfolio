@@ -694,7 +694,7 @@ export default function Home() {
               >
                 <h3 className="text-xl font-semibold mb-2 text-blue-400">MARJANE MALL - CASABLANCA</h3>
                 <p className="text-gray-300 mb-2">Développeur Backend</p>
-                <p className="text-gray-400 mb-4">Juillet 2024 - Septembre 2024</p>
+                <p className="text-gray-400 mb-4">Juillet 2025 - Septembre 2025</p>
                 <ul className="mt-4 text-gray-300 list-disc list-inside space-y-2">
                   <li>Conception des services web et d'architectures backend évolutives</li>
                   <li>Développement de deux jobs backend qui permettent la synchronisation entre l'ERP Odoo et les systèmes internes</li>
