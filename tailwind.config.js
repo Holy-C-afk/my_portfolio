@@ -7,11 +7,22 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      colors: {
+        bg: '#0B1120',
+        surface: '#111A2E',
+        'surface-2': '#17223A',
+        line: '#24314D',
+        fg: '#F1F5F9',
+        'muted-fg': '#94A3B8',
+        accent: '#34D399',
+        'accent-hover': '#6EE7B7',
+        'on-accent': '#052E1C',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
     },
   },
   plugins: [],
-} 
+}
