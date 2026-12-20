@@ -1,12 +1,15 @@
 'use client';
 
-import { MotionConfig, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useState, type PointerEvent, type ReactNode } from 'react';
 import {
   FiArrowRight,
   FiArrowUpRight,
   FiAward,
   FiBriefcase,
+  FiCpu,
+  FiDatabase,
+  FiEye,
   FiGithub,
   FiLinkedin,
   FiMail,
@@ -42,17 +45,48 @@ const reveal = {
   transition: { duration: 0.45, ease: 'easeOut' },
 } as const;
 
+function onSpotlight(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`);
+}
+
+const FEATURED_ICONS = [FiCpu, FiEye, FiDatabase];
+
+function AgentConsole() {
+  return (
+    <div aria-hidden className="mt-6 overflow-hidden rounded-xl border border-line bg-bg/80 font-mono text-xs leading-6 md:text-[13px]">
+      <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
+        <span className="ml-3 text-muted-fg">agentpm · assistant</span>
+      </div>
+      <div className="space-y-1 px-4 py-3">
+        <p><span className="text-accent">❯</span> <span className="text-fg">decompose</span> <span className="text-[#FBBF24]">&quot;Module de facturation&quot;</span></p>
+        <p className="text-muted-fg">  → découpage en tâches et sous-tâches</p>
+        <p><span className="text-accent">❯</span> <span className="text-fg">estimate</span> <span className="text-muted-fg">--sprint courant</span></p>
+        <p className="text-muted-fg">  → charge estimée par tâche</p>
+        <p><span className="text-accent">❯</span> <span className="text-fg">report</span> <span className="text-muted-fg">--projet</span><span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-accent motion-reduce:animate-none" /></p>
+      </div>
+    </div>
+  );
+}
+
 function SectionHeading({ index, title, subtitle }: { index: string; title: string; subtitle?: string }) {
   return (
     <motion.div {...reveal} className="mb-12">
-      <p className="font-mono text-sm text-accent">{index}</p>
+      <p className="flex items-center gap-3 font-mono text-sm text-accent">
+        {index}
+        <span className="h-px w-12 bg-gradient-to-r from-accent/60 to-transparent" aria-hidden />
+      </p>
       <h2 className="mt-2 text-3xl font-semibold tracking-tight text-fg md:text-4xl">{title}</h2>
       {subtitle && <p className="mt-3 max-w-2xl text-muted-fg">{subtitle}</p>}
     </motion.div>
   );
 }
 
-function Tag({ children }: { children: React.ReactNode }) {
+function Tag({ children }: { children: ReactNode }) {
   return (
     <li className="rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted-fg">
       {children}
@@ -60,17 +94,22 @@ function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-function FeaturedCard({ project, index }: { project: Project; index: number }) {
+function FeaturedCard({ project, index, large }: { project: Project; index: number; large?: boolean }) {
+  const Icon = FEATURED_ICONS[index % FEATURED_ICONS.length];
   return (
     <motion.article
       {...reveal}
       transition={{ ...reveal.transition, delay: index * 0.08 }}
-      className="group relative flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-accent/60 md:p-8"
+      onPointerMove={onSpotlight}
+      className={`spotlight group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/50 motion-reduce:hover:translate-y-0 md:p-8 ${large ? 'lg:row-span-2' : ''}`}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="relative flex items-start justify-between gap-4">
         <div>
+          <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
+            <Icon className="h-5 w-5" aria-hidden />
+          </span>
           <p className="font-mono text-xs uppercase tracking-wider text-accent">Projet phare</p>
-          <h3 className="mt-2 text-2xl font-semibold text-fg">{project.title}</h3>
+          <h3 className={`mt-2 font-semibold tracking-tight text-fg ${large ? 'text-3xl' : 'text-2xl'}`}>{project.title}</h3>
           {project.tagline && <p className="mt-1 text-muted-fg">{project.tagline}</p>}
         </div>
         {project.github && (
@@ -85,9 +124,10 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
         </a>
         )}
       </div>
-      <p className="mt-5 leading-relaxed text-fg/90">{project.description}</p>
+      <p className="relative mt-5 leading-relaxed text-fg/90">{project.description}</p>
+      {large && <AgentConsole />}
       {project.highlights && (
-        <ul className="mt-5 space-y-2.5">
+        <ul className="relative mt-5 space-y-2.5">
           {project.highlights.map((h) => (
             <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted-fg">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -96,7 +136,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
       )}
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+      <ul className="relative mt-auto flex flex-wrap gap-2 pt-6" aria-label="Technologies">
         {project.tags.map((t) => (
           <Tag key={t}>{t}</Tag>
         ))}
@@ -113,7 +153,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       href={project.github}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-accent/60 hover:bg-surface-2"
+      onPointerMove={onSpotlight}
+      className="spotlight group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50 motion-reduce:hover:translate-y-0"
     >
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-fg">{project.title}</h3>
@@ -135,6 +176,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
+
+  useEffect(() => {
+    const ids = NAV.map((n) => n.href.slice(1));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => en.isIntersecting && setActive(en.target.id));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -158,6 +217,7 @@ export default function Home() {
           scrolled || menuOpen ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'bg-transparent'
         }`}
       >
+        <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-accent via-accent-hover to-accent" />
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8" aria-label="Navigation principale">
           <a href="#top" className="font-mono text-sm font-semibold text-fg">
             <span className="text-accent">~/</span>tachfine
@@ -165,8 +225,17 @@ export default function Home() {
           <ul className="hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="rounded-md px-3 py-2 text-sm text-muted-fg transition-colors duration-200 hover:text-fg">
+                <a
+                  href={n.href}
+                  aria-current={active === n.href.slice(1) ? 'true' : undefined}
+                  className={`relative rounded-md px-3 py-2 text-sm transition-colors duration-200 hover:text-fg ${
+                    active === n.href.slice(1) ? 'text-fg' : 'text-muted-fg'
+                  }`}
+                >
                   {n.label}
+                  {active === n.href.slice(1) && (
+                    <motion.span layoutId="nav-dot" className="absolute inset-x-3 -bottom-0.5 h-px bg-accent" />
+                  )}
                 </a>
               </li>
             ))}
@@ -226,7 +295,8 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.08 }}
                 className="mt-6 text-5xl font-semibold tracking-tight text-fg md:text-7xl"
               >
-                Tachfine El Farouki
+                Tachfine{' '}
+                <span className="bg-gradient-to-r from-fg via-accent-hover to-accent bg-clip-text text-transparent">El Farouki</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
@@ -287,7 +357,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="relative mx-auto md:mx-0"
+              className="relative order-first md:order-none md:mx-0"
             >
               <div aria-hidden className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 to-transparent blur-2xl" />
               <img
@@ -295,11 +365,47 @@ export default function Home() {
                 alt="Portrait de Tachfine El Farouki"
                 width={288}
                 height={288}
-                className="relative h-56 w-56 rounded-[1.75rem] border border-line object-cover md:h-72 md:w-72"
+                className="relative h-32 w-32 rounded-3xl md:rounded-[1.75rem] border border-line object-cover sm:h-44 sm:w-44 md:h-72 md:w-72"
               />
             </motion.div>
           </div>
+          <motion.dl
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.45 }}
+            className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4"
+          >
+            {[
+              { value: `${featuredProjects.length + otherProjects.length}+`, label: 'projets réalisés' },
+              { value: `${experiences.length}`, label: 'expériences pro' },
+              { value: `${certifications.length}`, label: 'certifications' },
+              { value: 'IA', label: 'agents & vision' },
+            ].map((st) => (
+              <div key={st.label} className="bg-bg/90 px-5 py-5 backdrop-blur">
+                <dt className="sr-only">{st.label}</dt>
+                <dd className="text-3xl font-semibold tracking-tight text-fg">{st.value}</dd>
+                <dd className="mt-1 text-sm text-muted-fg">{st.label}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </section>
+
+        {/* Tech marquee */}
+        <div className="relative border-y border-line bg-surface/40 py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="marquee flex w-max font-mono text-sm text-muted-fg" aria-hidden>
+            {[0, 1].map((k) => (
+              <div key={k} className="flex shrink-0 gap-10 pr-10">
+                {['ASP.NET Core', 'React', 'Next.js', 'TypeScript', 'Python', 'YOLOv8', 'OpenCV', 'PostgreSQL', 'Django', 'Docker', 'Azure', 'Flutter', 'LLM / Agents'].map((t) => (
+                  <span key={t} className="flex items-center gap-10 whitespace-nowrap">
+                    {t}
+                    <span className="h-1 w-1 rounded-full bg-accent/60" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <p className="sr-only">Technologies : ASP.NET Core, React, Next.js, TypeScript, Python, YOLOv8, OpenCV, PostgreSQL, Django, Docker, Azure, Flutter, LLM et agents.</p>
+        </div>
 
         {/* About & skills */}
         <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 md:px-8">
@@ -322,10 +428,11 @@ export default function Home() {
                   key={s.title}
                   {...reveal}
                   transition={{ ...reveal.transition, delay: (i % 2) * 0.06 }}
-                  className="rounded-xl border border-line bg-surface p-5"
+                  onPointerMove={onSpotlight}
+                  className="spotlight relative overflow-hidden rounded-xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-accent/40"
                 >
-                  <h3 className="font-mono text-sm font-medium text-accent">{s.title}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <h3 className="relative font-mono text-sm font-medium text-accent">{s.title}</h3>
+                  <ul className="relative mt-3 flex flex-wrap gap-2">
                     {s.items.map((it) => (
                       <Tag key={it}>{it}</Tag>
                     ))}
@@ -343,9 +450,9 @@ export default function Home() {
             title="Projets"
             subtitle="Une sélection de projets récents, puis d'autres réalisations disponibles sur GitHub."
           />
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 lg:grid-cols-2">
             {featuredProjects.map((p, i) => (
-              <FeaturedCard key={p.title} project={p} index={i} />
+              <FeaturedCard key={p.title} project={p} index={i} large={i === 0} />
             ))}
           </div>
           <h3 className="mb-6 mt-16 font-mono text-sm uppercase tracking-wider text-muted-fg">Autres projets</h3>
