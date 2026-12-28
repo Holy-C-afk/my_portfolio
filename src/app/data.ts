@@ -32,7 +32,6 @@ export const featuredProjects: Project[] = [
       'Interface opérateur PyQt5 : scan douchette, contrôle par faisceau, journal et export Excel',
     ],
     tags: ['Python', 'YOLOv8', 'OpenCV', 'ONNX', 'PyQt5', 'Roboflow'],
-    github: 'https://github.com/Holy-C-afk/LeoniAI-32-Bits',
   },
   {
     title: 'MADAEF · Réservation étudiante',
@@ -111,7 +110,7 @@ export const skills = [
 export const experiences = [
   {
     company: 'Leoni',
-    role: 'Ingénieur IA · Vision par ordinateur',
+    role: 'Ingénieur IA',
     period: 'Déc. 2026 – Aujourd’hui',
     points: [
       'Poste de contrôle qualité des aiguilles de connecteurs par caméra IDS et IA',
@@ -180,6 +179,7 @@ export const education = [
 ];
 
 export const certifications = [
+  { title: 'Java', school: 'Oracle' },
   { title: 'Introduction to Cloud Computing', school: 'IBM' },
   { title: 'Containers with Docker, Kubernetes & OpenShift', school: 'IBM' },
   { title: 'Delivering Quality Work with Agility', school: 'IBM' },
